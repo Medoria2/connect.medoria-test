@@ -35,4 +35,12 @@ if (!window._flutter) {
 }
 _flutter.buildConfig = {"engineRevision":"6c0baaebf70e0148f485f27d5616b3d3382da7bf","builds":[{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.js"}]};
 
+if (window.medoriaWebRevision) {
+  for (const build of _flutter.buildConfig.builds) {
+    if (build.mainJsPath) {
+      build.mainJsPath += '?v=' + encodeURIComponent(window.medoriaWebRevision);
+    }
+  }
+}
+
 _flutter.loader.load();
