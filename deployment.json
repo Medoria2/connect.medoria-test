@@ -1,7 +1,7 @@
 {
   "environment": "development",
-  "flutter_commit": "62e1d1f23ceb9554cb5b74c7dcfdb8936a95dcf7",
+  "flutter_commit": "dbf5c21c33e6719f12dcddb468aa9f6eb23aeafc",
   "laravel_commit": "3f468171db42507621501776fa05d2363455fa39",
-  "built_at": "2026-12-14T20:54:12.045324+00:00",
-  "main_js_sha256": "0c453efe42dd8cd9b4a2825c6dc993ce9a769cbe91834988e4c271bb2f5fbc71"
+  "built_at": "2026-12-15T08:40:53.253109+00:00",
+  "main_js_sha256": "07a4e7d61e545f87c4fb3f09d5079384be96b90a0de9bccd8e66e04cbb63ace2"
 }
