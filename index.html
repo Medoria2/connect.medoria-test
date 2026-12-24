@@ -149,44 +149,19 @@
     })();
   </script>
   <script>
-    (async function () {
-      // Pages caches scripts by URL. Use the deployed commit for both the
-      // bootstrap and Dart entrypoint so an older bundle cannot survive a release.
-      var metadataTimeout;
-      try {
-        var metadataController = new AbortController();
-        metadataTimeout = setTimeout(function () { metadataController.abort(); }, 3000);
-        var response = await fetch('deployment.json', {
-          cache: 'no-store', signal: metadataController.signal
-        });
-        if (response.ok) {
-          var deployment = await response.json();
-          var revision = deployment.main_js_sha256 || deployment.flutter_commit;
-          if (/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(revision)) {
-            window.medoriaWebRevision = revision;
-          }
+    (function loadFlutterBootstrap(attempt) {
+      var script = document.createElement('script');
+      script.src = 'flutter_bootstrap.js';
+      script.async = true;
+      script.onerror = function () {
+        if (attempt < 3) {
+          setTimeout(function () {
+            loadFlutterBootstrap(attempt + 1);
+          }, attempt * 1000);
         }
-      } catch (_) {
-        // Local builds and hosts without deployment metadata still start normally.
-      } finally {
-        clearTimeout(metadataTimeout);
-      }
-
-      (function loadFlutterBootstrap(attempt) {
-        var script = document.createElement('script');
-        script.src = 'flutter_bootstrap.js' + (window.medoriaWebRevision
-          ? '?v=' + window.medoriaWebRevision : '');
-        script.async = true;
-        script.onerror = function () {
-          if (attempt < 3) {
-            setTimeout(function () {
-              loadFlutterBootstrap(attempt + 1);
-            }, attempt * 1000);
-          }
-        };
-        document.body.appendChild(script);
-      })(1);
-    })();
+      };
+      document.body.appendChild(script);
+    })(1);
   </script>
 </body>
 
